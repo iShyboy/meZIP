@@ -1,0 +1,11 @@
+[package]
+name = "mezip-cli"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "mezip"
+path = "src/main.rs"
+
+[dependencies]
+mezip-core = { path = "../mezip-core" }

@@ -1,0 +1,10 @@
+[package]
+name = "mezip-core"
+version = "0.1.0"
+edition = "2021"
+license = "LGPL-2.1-or-later"
+
+[dependencies]
+zip = { version = "2", default-features = false, features = ["deflate", "zstd"] }
+zstd = "0.13"
+thiserror = "1"
