@@ -1,5 +1,7 @@
 name: Build
 on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -11,3 +13,11 @@ jobs:
         with:
           name: mezip-x64
           path: target/release/mezip.exe
+      - name: Publish test pre-release
+        if: github.ref == 'refs/heads/ci-build'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete test-build --cleanup-tag -y || true
+          gh release create test-build --prerelease --target "$GITHUB_SHA" --title "Test build" --notes "Automated test build" target/release/mezip.exe
